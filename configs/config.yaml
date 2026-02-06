@@ -1,0 +1,94 @@
+# Data paths
+data:
+  train_csv: "dataset/train.csv"
+  test_csv: "dataset/test.csv"
+  train_images: "images/train"
+  test_images: "images/test"
+  processed_train: "dataset/processed_train.parquet"
+  processed_test: "dataset/processed_test.parquet"
+
+# Model configurations
+models:
+  mpnet_name: "sentence-transformers/all-mpnet-base-v2"
+  deberta_name: "microsoft/deberta-v3-small"
+  efficientnet_name: "tf_efficientnet_b4_ns"
+  clip_name: "ViT-B/32"
+
+# Training configuration
+training:
+  seed: 42
+  n_folds: 5
+  cv_bins: 10
+  target_transform: "log1p"
+  device: "cuda"
+  mixed_precision: true
+
+# MPNet + LightGBM baseline
+mpnet_lgb:
+  num_leaves: 64
+  max_depth: 10
+  learning_rate: 0.01
+  n_estimators: 2000
+  early_stopping_rounds: 200
+  feature_fraction: 0.8
+  bagging_fraction: 0.8
+  bagging_freq: 1
+  min_child_samples: 20
+  metric: "mae"
+  verbose: 100
+
+# DeBERTa fine-tuning
+deberta:
+  max_length: 128
+  batch_size: 4
+  epochs: 3
+  learning_rate: 3e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  gradient_accumulation_steps: 4
+  patience: 3
+  loss: "mae"
+
+# EfficientNet fine-tuning
+efficientnet:
+  batch_size: 32
+  epochs: 8
+  lr_head: 1e-4
+  lr_backbone: 5e-5
+  weight_decay: 1e-5
+  image_size: 224
+  patience: 3
+
+# Fusion MLP
+fusion:
+  hidden_dims: [512, 128]
+  dropout_rates: [0.2, 0.1]
+  learning_rate: 1e-4
+  batch_size: 128
+  epochs: 6
+  patience: 3
+
+# Meta-learner LightGBM
+meta_lgb:
+  num_leaves: 32
+  max_depth: 5
+  learning_rate: 0.01
+  n_estimators: 1000
+  early_stopping_rounds: 200
+  feature_fraction: 0.9
+  bagging_fraction: 0.9
+
+# Ensemble weights
+ensemble:
+  fusion: 0.5
+  deberta: 0.2
+  mpnet_lgb: 0.15
+  effnet: 0.15
+
+# Paths
+paths:
+  embeddings_dir: "outputs/embeddings"
+  models_dir: "outputs/models"
+  oof_dir: "outputs/oof_preds"
+  submission_dir: "outputs/submission"
+  features_dir: "outputs/features"

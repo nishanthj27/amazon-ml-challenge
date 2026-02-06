@@ -1,0 +1,89 @@
+# Virtual Environment
+env/
+venv/
+ENV/
+.venv/
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Data files (large datasets)
+dataset/processed_test.parquet
+dataset/processed_train.parquet
+dataset/test.csv
+dataset/train.csv
+dataset/sample_test.csv
+dataset/sample_test_out.csv
+dataset/test_out.csv
+
+# Model cache (pre-trained models)
+model_cache/
+
+# Output files
+outputs/
+# Keep structure but ignore large files:
+!outputs/.gitkeep
+outputs/embeddings/*.npy
+outputs/embeddings/pca_models.pkl
+outputs/models/
+outputs/oof_preds/
+outputs/submission/
+
+# Generated files
+*.log
+*.pot
+*.mo
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS files
+.DS_Store
+Thumbs.db
+*.bak
+*.tmp
+
+# XGBoost
+xgboost/
+*.bin
+
+# Large ZIP files
+*.zip
+
+# Temp files
+temp/
+tmp/
